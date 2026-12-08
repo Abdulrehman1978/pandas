@@ -24,6 +24,7 @@ from pandas._libs.tslibs import (
     Period,
     Timedelta,
     Timestamp,
+    period as libperiod,
     to_offset,
 )
 from pandas.errors import (
@@ -3227,6 +3228,9 @@ def asfreq(
 
     See :meth:`pandas.NDFrame.asfreq` for full documentation.
     """
+    if how is not None:
+        how = libperiod.validate_end_alias(how)
+
     if isinstance(obj.index, PeriodIndex):
         if method is not None:
             raise NotImplementedError("'method' argument is not supported")

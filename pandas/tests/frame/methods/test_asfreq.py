@@ -13,6 +13,20 @@ from pandas.tseries import offsets
 
 
 class TestAsFreq:
+    def test_asfreq_invalid_how_non_period_index(self, frame_or_series):
+        obj = frame_or_series(index=pd.date_range("2020-01-01", periods=2))
+
+        with pytest.raises(ValueError, match="How must be one of S or E"):
+            obj.asfreq("D", how="invalid")
+
+    @pytest.mark.parametrize("how", ["start", "end", "s", "e", "S", "E"])
+    def test_asfreq_valid_how_non_period_index(self, frame_or_series, how):
+        obj = frame_or_series(index=pd.date_range("2020-01-01", periods=2))
+
+        result = obj.asfreq("D", how=how)
+
+        tm.assert_equal(result, obj)
+
     def test_asfreq2(self, frame_or_series):
         ts = frame_or_series(
             [0.0, 1.0, 2.0],
